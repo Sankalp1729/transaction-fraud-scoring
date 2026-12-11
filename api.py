@@ -1,12 +1,12 @@
-from functools import lru_cache
 from os import environ
 from pathlib import Path
 from typing import Annotated
 
-import joblib
 import numpy as np
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
+
+from model_artifact import ModelIntegrityError, load_model
 
 ROOT = Path(__file__).resolve().parent
 FEATURES = [f"V{i}" for i in range(1, 29)] + ["Amount"]
@@ -23,10 +23,12 @@ class Transaction(BaseModel):
     amount: float = Field(ge=0)
 
 
-@lru_cache
 def bundle():
     path = Path(environ.get("FRAUD_MODEL_ARTIFACT", "artifacts/fraud_model.joblib"))
-    return joblib.load(ROOT / path)
+    try:
+        return load_model(ROOT / path)
+    except ModelIntegrityError as error:
+        raise HTTPException(503, "The fraud model failed integrity verification.") from error
 
 
 @app.get("/health")

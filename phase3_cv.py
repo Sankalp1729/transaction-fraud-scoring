@@ -16,6 +16,7 @@ from scipy.stats import binomtest
 from sklearn.metrics import average_precision_score, precision_recall_curve
 
 from api import FEATURES, ROOT
+from model_artifact import write_manifest
 from train import ARTIFACTS, FALSE_ALARM_COST, MISS_COST, choose_threshold, make_model, rates
 
 FROZEN = "def51f65b4391e25d6e0fbaf0390bad394a72b3f"
@@ -135,6 +136,7 @@ def main():
     fitted = run / "fraud_model_cv.joblib"
     with fitted.open("xb") as stream:
         joblib.dump({"model": model, "cutoff": cutoff, "xgboost_version": metadata.version("xgboost")}, stream)
+    write_manifest(fitted)
     receipt = {"opened_at_utc": datetime.now(timezone.utc).isoformat(), "provenance": provenance,
                "threshold_freeze_sha256": sha256(run / "threshold-freeze.json"), "model_sha256": sha256(fitted)}
     save(guard, receipt)

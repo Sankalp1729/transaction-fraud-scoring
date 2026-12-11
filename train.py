@@ -12,6 +12,7 @@ from sklearn.metrics import average_precision_score, confusion_matrix, precision
 from xgboost import XGBClassifier
 
 from api import FEATURES, ROOT, app
+from model_artifact import write_manifest
 
 ARTIFACTS = ROOT / "artifacts"
 MISS_COST = 100
@@ -91,6 +92,7 @@ def main():
     p_value = binomtest(only_cost_correct, discordant, p=.5).pvalue if discordant else 1.
     joblib.dump({"model": model, "cutoff": cutoff, "xgboost_version": xgboost.__version__},
                 ARTIFACTS / "fraud_model.joblib")
+    write_manifest(ARTIFACTS / "fraud_model.joblib")
     precision, recall, _ = precision_recall_curve(target, predicted)
     pd.DataFrame({"precision": precision, "recall": recall}).to_csv(ARTIFACTS / "precision_recall.csv", index=False)
     results = {"dataset": "Worldline and ULB Credit Card Fraud Detection", "transactions": len(data),
