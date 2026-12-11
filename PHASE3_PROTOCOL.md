@@ -1,0 +1,9 @@
+# Fraud threshold protocol for Phase 3
+
+Use the existing pinned Worldline/ULB archive, feature vector, class-weighted XGBoost configuration and chronological holdout. The holdout starts at the transaction timestamp of row `floor(0.8 × n)` on a zero-indexed time-sorted axis. Every transaction sharing a boundary timestamp enters the later block. The historical single-validation run and its results remain available for comparison.
+
+Within development only, choose the timestamps at zero-indexed row positions of 40%, 55%, 70% and 85% of the pre-holdout records. Each of the four expanding folds fits on transactions strictly earlier than its boundary and predicts the following block, ending before the next boundary or holdout. Each validation transaction contributes one out-of-fold score. Require both classes in each training and validation block.
+
+Across the pooled out-of-fold rows, choose the threshold that minimizes `100 × missed frauds + 5 × false alarms`. These are assumed units. Include every distinct observed score and the option to flag no rows. Break ties toward fewer alerts by choosing the highest threshold. Report chosen and default threshold costs per fold and in total on development. Freeze the threshold, refit the same model configuration on all pre-holdout transactions and save the fitted bundle before the single holdout prediction call. Threshold transfer across fold models and the complete development refit assumes sufficiently comparable score scales.
+
+Use the same holdout probability vector to report AP, confusion matrices, and assumed cost at the chosen and default 0.5 thresholds. Record disagreement in paired classifications. The previous single-validation study already reported metrics on these same holdout dates, so this is a retrospective protocol upgrade. Neither the old holdout results nor the new holdout are used to choose the new cutoff. The new result is versioned beside the previous one.

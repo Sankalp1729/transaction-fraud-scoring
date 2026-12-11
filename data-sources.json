@@ -1,0 +1,6 @@
+{
+  "creditcard.zip": {
+    "url": "https://storage.googleapis.com/download.tensorflow.org/data/creditcard.zip",
+    "sha256": "afc4d82cd3fe3c984e68987fd4c03617b9293448b393c32a6c3b76f59ae7f3f3"
+  }
+}

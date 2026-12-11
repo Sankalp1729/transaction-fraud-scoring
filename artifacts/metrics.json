@@ -1,0 +1,45 @@
+{
+  "dataset": "Worldline and ULB Credit Card Fraud Detection",
+  "transactions": 284807,
+  "frauds": 492,
+  "fraud_rate": 0.001727485630620034,
+  "training_rows": 170882,
+  "validation_rows": 56963,
+  "holdout_rows": 56962,
+  "holdout_frauds": 75,
+  "holdout_pr_auc_average_precision": 0.7955854979308559,
+  "false_positive_cost": 5,
+  "false_negative_cost": 100,
+  "threshold": 0.24452728033065796,
+  "holdout_cost_threshold": {
+    "true_negatives": 56865,
+    "false_positives": 22,
+    "false_negatives": 18,
+    "true_positives": 57,
+    "threshold_cost_units": 1910,
+    "precision": 0.7215189873417721,
+    "recall": 0.76
+  },
+  "holdout_default_threshold": {
+    "true_negatives": 56878,
+    "false_positives": 9,
+    "false_negatives": 18,
+    "true_positives": 57,
+    "threshold_cost_units": 1845,
+    "precision": 0.8636363636363636,
+    "recall": 0.76
+  },
+  "default_threshold": 0.5,
+  "mcnemar": {
+    "only_cost_threshold_correct": 0,
+    "only_default_threshold_correct": 13,
+    "exact_two_sided_p_value": 0.000244140625
+  },
+  "api_latency": {
+    "warmup_requests": 50,
+    "measured_requests": 300,
+    "p50_ms": 3.00845,
+    "p95_ms": 4.4431199999999995,
+    "transport": "local FastAPI ASGI TestClient"
+  }
+}
