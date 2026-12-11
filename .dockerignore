@@ -1,6 +1,7 @@
 *
 !Dockerfile
-!requirements.txt
+!requirements-lock.txt
 !api.py
-!artifacts/
-!artifacts/fraud_model.joblib
+!model_artifact.py
+!smoke_train.py
+!train.py
