@@ -1,0 +1,49 @@
+{
+  "id": "portfolio-stage-b3",
+  "frozen_on": "2026-12-12",
+  "study": "Retrospective chronological Phase 3 holdout. Keep the frozen time-CV cutoff and 0.5 defaults; no holdout tuning.",
+  "seed": 42,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 73043,
+    "block": "elapsed hour, floor(Time/3600), paired same hourly indices"
+  },
+  "cost": {
+    "miss_to_false_alarm_ratios": [
+      5,
+      10,
+      12.5,
+      20,
+      50,
+      100,
+      200,
+      500
+    ],
+    "false_alarm_unit": 1,
+    "primary_miss": 100,
+    "primary_false_alarm": 5
+  },
+  "alert_shares": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005
+  ],
+  "queue": "floor(n * share), stable descending score and original chronological order for ties",
+  "baselines": {
+    "logistic": "StandardScaler + unweighted logistic regression max_iter=500",
+    "isolation": "IsolationForest 120 trees / 1024 subsample, fit development non-fraud only, use negative score_samples"
+  },
+  "calibration": "IsotonicRegression out_of_bounds clip fit only on Phase 3 expanding-window OOF predictions. Ten equal-width bins, report raw and calibrated Brier.",
+  "http": {
+    "requests": 1000,
+    "warmup": 50,
+    "concurrency": [
+      1,
+      8
+    ],
+    "workers": 1,
+    "payload": "fixed synthetic zero-component card, amount 50",
+    "environment": "loopback HTTP using persistent connections with per-request integrity checks included"
+  }
+}
