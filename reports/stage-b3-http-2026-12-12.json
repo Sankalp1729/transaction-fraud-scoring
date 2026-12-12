@@ -1,0 +1,51 @@
+{
+  "basis": "synthetic request, fitted fraud model, single-worker Uvicorn loopback HTTP",
+  "command": [
+    "python.exe",
+    "-u",
+    "benchmark_http.py",
+    "--run",
+    "runtime/stage-b3-2026-12-12"
+  ],
+  "uvicorn_args": [
+    "-m",
+    "uvicorn",
+    "api:app",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "56928",
+    "--workers",
+    "1",
+    "--no-access-log"
+  ],
+  "source_commit": "f088d94069a943ce91e8988d808e772875f5fee0",
+  "model_sha256": "b87967609e03bbd5ed929e47d267cd19a208eb366d9ad5c3aeb8cc369c2cfc1d",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "logical_cpus": 8,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "packages": {
+    "httpx": "0.27.2",
+    "uvicorn": "0.27.1",
+    "xgboost": "2.0.1"
+  },
+  "runs": [
+    {
+      "concurrency": 1,
+      "warmup": 50,
+      "requests": 1000,
+      "p50_ms": 9.24435,
+      "p95_ms": 12.141404999999999,
+      "p99_ms": 13.204629
+    },
+    {
+      "concurrency": 8,
+      "warmup": 50,
+      "requests": 1000,
+      "p50_ms": 30.70955,
+      "p95_ms": 51.786655,
+      "p99_ms": 77.90071499999999
+    }
+  ]
+}

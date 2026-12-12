@@ -1,5 +1,33 @@
 # Transaction Fraud Scoring
 
+## Stage B3 retrospective operating review
+
+The frozen time-CV threshold caught two more frauds and raised false alarms by 25. The point estimates break even at 12.5:1 missed-fraud to false-alarm cost. At assumed costs 100 and 5, the cost change was -75 units, with a paired elapsed-hour 95% interval of [-490, 160]. The saving is smaller than the assumed cost of one missed fraud. The false-alarm increase interval was [17, 34]. The uncertainty calculation uses eight holdout hours.
+
+| Model | Holdout AP |
+|---|---:|
+| xgboost | 0.7952 |
+| logistic | 0.7373 |
+| isolation forest | 0.0413 |
+
+| Queue share | XGBoost precision / recall | Logistic precision / recall | Isolation forest precision / recall |
+|---|---:|---:|---:|
+| 0.05% | 100.0% / 37.3% | 96.4% / 36.0% | 0.0% / 0.0% |
+| 0.10% | 96.4% / 72.0% | 80.4% / 60.0% | 0.0% / 0.0% |
+| 0.20% | 52.2% / 78.7% | 53.1% / 80.0% | 0.9% / 1.3% |
+| 0.50% | 22.2% / 84.0% | 21.8% / 82.7% | 4.9% / 18.7% |
+
+Isotonic calibration fitted on expanding-window out-of-fold scores changed Brier from 0.000427 to 0.000400. [Reliability bins and cost sweep](reports/stage-b3-2026-12-12.json) · [Precision–recall chart](reports/stage-b3-pr-2026-12-12.png)
+
+### Loopback HTTP
+
+| Concurrency | p50 ms | p95 ms | p99 ms |
+|---|---:|---:|---:|
+| 1 | 9.24 | 12.14 | 13.20 |
+| 8 | 30.71 | 51.79 | 77.90 |
+
+Each run used 1,000 requests after warm-up against one Uvicorn worker with the verified fitted model on 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz. The earlier in-process latency is historical. [HTTP receipt](reports/stage-b3-http-2026-12-12.json) · [Frozen protocol](protocols/stage-b3.json)
+
 ## Problem
 
 A class-weighted XGBoost model, cost-based alert threshold and single-request FastAPI scoring API.
