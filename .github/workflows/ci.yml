@@ -31,3 +31,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build --tag transaction-fraud:ci .
+
+  evidence:
+    name: Verify portfolio evidence
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - uses: Sankalp1729/experiment-evidence-registry/.github/actions/registry-gate@44fdd05189bf8f6a332ddeb9a4a501c547647d52
+        with:
+          project: transaction-fraud
+          source: reports/stage-b3-2026-12-12.json
+          audit-expected: hold

@@ -28,6 +28,8 @@ Isotonic calibration fitted on expanding-window out-of-fold scores changed Brier
 
 Each run used 1,000 requests after warm-up against one Uvicorn worker with the verified fitted model on 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz. The earlier in-process latency is historical. [HTTP receipt](reports/stage-b3-http-2026-12-12.json) · [Frozen protocol](protocols/stage-b3.json)
 
+Reproduce from a clean checkout with the locked environment using `python fetch_data.py`, `python stage_b3.py --output runtime/stage-b3-reproduction`, and `python benchmark_http.py --run runtime/stage-b3-reproduction`. [Stage B3 learning notes](docs/LEARN/stage-b3.md)
+
 ## Problem
 
 A class-weighted XGBoost model, cost-based alert threshold and single-request FastAPI scoring API.
